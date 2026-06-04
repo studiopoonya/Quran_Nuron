@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+@layer base {
+  html { @apply scroll-smooth; }
+
+  body {
+    @apply bg-surface-50 text-gray-900 font-sans antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+  }
+}
+
+/* ── Components ────────────────────────────────────────────────────────────── */
+@layer components {
+  .font-arabic {
+    font-family: 'Scheherazade New', serif;
+    direction: rtl;
+    unicode-bidi: bidi-override;
+  }
+
+  /* Subtle Islamic geometric overlay for headers */
+  .header-pattern::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='1' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .glass {
+    backdrop-filter: blur(12px) saturate(150%);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-widest text-gray-400;
+  }
+}
+
+/* ── Utilities ──────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .pt-safe { padding-top:    env(safe-area-inset-top); }
+
+  .text-gradient {
+    @apply bg-gradient-to-br from-primary-700 to-primary-950 bg-clip-text text-transparent;
+  }
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold-500 to-gold-600 bg-clip-text text-transparent;
+  }
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* ── Animation fill-mode global ─────────────────────────────────────────────── */
+/* Prevents flash before animation starts */
+[class*="animate-"] {
+  animation-fill-mode: both;
+}
+
+/* Stagger helpers — apply to list item wrappers */
+.stagger-1  { animation-delay: 50ms;  }
+.stagger-2  { animation-delay: 100ms; }
+.stagger-3  { animation-delay: 150ms; }
+.stagger-4  { animation-delay: 200ms; }
+.stagger-5  { animation-delay: 250ms; }
+.stagger-6  { animation-delay: 300ms; }
+.stagger-7  { animation-delay: 350ms; }
+.stagger-8  { animation-delay: 400ms; }
+
+/* Delay utilities */
+.delay-75   { animation-delay: 75ms;  }
+.delay-100  { animation-delay: 100ms; }
+.delay-150  { animation-delay: 150ms; }
+.delay-200  { animation-delay: 200ms; }
+.delay-300  { animation-delay: 300ms; }
+.delay-400  { animation-delay: 400ms; }
+
+/* ── Dzikir celebration ──────────────────────────────────────────────────────── */
+@keyframes rippleOut {
+  0%   { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+@keyframes particleBurst {
+  0%   { transform: translate(-50%,-50%) translate(0,0) scale(1); opacity: 1; }
+  80%  { opacity: 0.8; }
+  100% { transform: translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(0.2); opacity: 0; }
+}
+@keyframes ringGlow {
+  0%,100% { filter: drop-shadow(0 0 6px rgba(52,211,153,0.5)); }
+  50%      { filter: drop-shadow(0 0 20px rgba(52,211,153,0.9)); }
+}
+@keyframes checkBounce {
+  0%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+  60%  { transform: scale(1.25) rotate(5deg); opacity: 1; }
+  80%  { transform: scale(0.9) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.animate-ripple        { animation: rippleOut 1s ease-out both; }
+.animate-particle      { animation: particleBurst 0.9s cubic-bezier(0.25,0.46,0.45,0.94) both; }
+.animate-ring-glow     { animation: ringGlow 1.5s ease-in-out infinite; }
+.animate-check-bounce  { animation: checkBounce 0.6s cubic-bezier(0.34,1.56,0.64,1) both; }
